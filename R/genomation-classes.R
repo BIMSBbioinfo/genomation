@@ -20,13 +20,13 @@
 #' @rdname RandomEnrichment-class
 #' @seealso \code{\link{getRandomEnrichment}}
 #' @export
-setClass("RandomEnrichment", 
+setClass("RandomEnrichment",
         representation(
-            orig.cnt = "numeric", 
+            orig.cnt = "numeric",
             rand.olap.dist = "numeric",
             log2fc="numeric",
             p.value="numeric",
-            rand.p.value="numeric" 
+            rand.p.value="numeric"
 ))
 
 
@@ -57,43 +57,43 @@ setMethod("show", "RandomEnrichment", function(object) {
 #'
 #' @name ScoreMatrix-class
 #' @rdname ScoreMatrix-class
-#' 
+#'
 #' @section Constructors:
 #' see \code{\link{ScoreMatrix}}
-#' 
+#'
 #' @section Coercion:
 #' as(from, "matrix"): Creates a matrix from \code{ScoreMatrix} object. You can also use S3Part() function to extract the matrix from \code{ScoreMatrix} object.
-#' 
+#'
 #' @section Subsetting:
 #' In the code snippets below, x is a ScoreMatrix object.
 #' \code{'x[i,j]'}: Get or set elements from row \code{i} and column \code{j} and return a subset ScoreMatrix object.
-#' 
+#'
 #' @seealso \code{\link{ScoreMatrix}}
 #' @export
 setClass("ScoreMatrix",contains = "matrix")
 
 
 # ---------------------------------------------------------------------------- #
-#' An S4 class for storing a set of \code{ScoreMatrixList} 
+#' An S4 class for storing a set of \code{ScoreMatrixList}
 #'
 #' The resulting object is an extension of a \code{list} object, where each element corresponds to a score matrix object
-#' 
+#'
 #' @name ScoreMatrixList-class
 #' @rdname ScoreMatrixList-class
-#'  
+#'
 #' @section Constructors:
 #' see \code{\link{ScoreMatrixList}}
-#' 
+#'
 #' @section Coercion:
-#' as(from, "ScoreMatrixList"): Creates a \code{ScoreMatrixList} object from a list containing \code{\link{ScoreMatrix}} or \code{\link{ScoreMatrixBin}} objects. 
-#' 
+#' as(from, "ScoreMatrixList"): Creates a \code{ScoreMatrixList} object from a list containing \code{\link{ScoreMatrix}} or \code{\link{ScoreMatrixBin}} objects.
+#'
 #' @section Subsetting:
 #' In the code snippets below, x is a ScoreMatrixList object.
-#' 
+#'
 #' \code{x[[i]]},\code{x[[i]]}: Get or set elements \code{i}, where \code{i} is a numeric or character vector of length 1.
-#' 
+#'
 #' \code{x$name}, \code{x$name}: value: Get or set element \code{name}, where \code{name} is a name or character vector of length 1.
-#' 
+#'
 #' @seealso \code{\link{ScoreMatrixList}}
 #' @export
 setClass("ScoreMatrixList",
@@ -108,10 +108,10 @@ setClass("ScoreMatrixList",
 # ------------------ #
 
 # A set of objects that will hold statistics about feature and annotation overlap
-#' An S4 class that information on overlap of target features with annotation features  
+#' An S4 class that information on overlap of target features with annotation features
 #'
-#' This object is desgined to hold statistics and information about genomic feature overlaps
-#'          
+#' This object is designed to hold statistics and information about genomic feature overlaps
+#'
 #' @section Slots:\describe{
 #'                  \item{\code{members}}{a matrix showing overlap of target features with annotation genomic features}
 #'
@@ -130,7 +130,7 @@ setClass("ScoreMatrixList",
 #' @name AnnotationByFeature-class
 #' @rdname AnnotationByFeature-class
 #' @export
-setClass("AnnotationByFeature", 
+setClass("AnnotationByFeature",
          representation(members  = "matrix",
                         annotation = "numeric",
                         precedence = "numeric",
@@ -141,10 +141,10 @@ setClass("AnnotationByFeature",
 
 
 
-#' An S4 class that information on overlap of target features with annotation features  
+#' An S4 class that information on overlap of target features with annotation features
 #'
-#' This object is desgined to hold statistics and information about genomic feature overlaps
-#'          
+#' This object is designed to hold statistics and information about genomic feature overlaps
+#'
 #' @section Slots:\describe{
 #'                  \item{\code{members}}{a matrix showing overlap of target features with annotation genomic features}
 #'
@@ -165,8 +165,5 @@ setClass("AnnotationByFeature",
 #' @name AnnotationByGeneParts-class
 #' @rdname AnnotationByGeneParts-class
 #' @export
-setClass("AnnotationByGeneParts", 
+setClass("AnnotationByGeneParts",
          representation(dist.to.TSS = "data.frame"), contains = "AnnotationByFeature")
-
-
-

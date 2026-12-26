@@ -25,7 +25,7 @@ BiocManager::install("genomation")
 
 ### Install the latest version via install_github
 ```R
-#' Install dependecies
+#' Install dependencies
 install.packages( c("data.table","plyr","reshape2","ggplot2","gridBase","devtools"))
 if (!requireNamespace("BiocManager", quietly=TRUE))
     install.packages("BiocManager")
